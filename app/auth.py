@@ -7,6 +7,7 @@ is not on the list.
 """
 
 import secrets
+from typing import Optional
 
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -39,7 +40,7 @@ def logout(token: str) -> None:
         db.execute("DELETE FROM tokens WHERE token = ?", (token,))
 
 
-def current_user(creds: HTTPAuthorizationCredentials | None = Depends(bearer)) -> dict:
+def current_user(creds: Optional[HTTPAuthorizationCredentials] = Depends(bearer)) -> dict:
     if creds is None:
         raise HTTPException(status_code=401, detail="Missing bearer token")
     with get_db() as db:

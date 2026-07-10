@@ -16,6 +16,7 @@ Every mutation writes an audit_log row.
 import json
 import re
 from datetime import datetime
+from typing import Optional, Set, Union
 
 from fastapi import Body, Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -90,7 +91,7 @@ class RejectRequest(BaseModel):
 
 
 # ---------------------------------------------------------------- helpers
-def write_audit(db, actor: dict, action: str, entity: str, entity_id, detail: dict | str = ""):
+def write_audit(db, actor: dict, action: str, entity: str, entity_id, detail: Union[dict, str] = ""):
     db.execute(
         "INSERT INTO audit_log (actor, role, action, entity, entity_id, detail) VALUES (?, ?, ?, ?, ?, ?)",
         (
@@ -111,7 +112,7 @@ def fetch_mission(db, mission_id: int) -> dict:
     return dict(row)
 
 
-def transition(mission_id: int, allowed_from: set[str], new_status: str, user: dict, extra: dict | None = None):
+def transition(mission_id: int, allowed_from: Set[str], new_status: str, user: dict, extra: Optional[dict] = None):
     with get_db() as db:
         mission = fetch_mission(db, mission_id)
         if mission["status"] not in allowed_from:
