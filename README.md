@@ -1,8 +1,8 @@
 # Mission Planning Dashboard
 
-A full-stack mission planning dashboard with role-based workflows, REST API endpoints, and audit logging. Server-side validation catches malformed entries (bad callsigns, unknown priorities, inverted time windows) before they reach the database — the class of guardrails that reduces planning data entry errors.
+A full-stack mission planning dashboard with role-based workflows, REST API endpoints, and audit logging. Server-side validation catches malformed entries before they reach the database — the class of guardrails that reduces planning data entry errors.
 
-> UNCLASSIFIED // TRAINING DEMO — all mission data is fictional.
+> This is a Training Demo — all mission data is fictional.
 
 ## Features
 
@@ -25,7 +25,7 @@ DRAFT ──submit──▶ SUBMITTED ──approve──▶ APPROVED ──exec
                   REJECTED ──edit──▶ DRAFT
 ```
 
-Illegal transitions (e.g. approving a draft) return `409 Conflict`.
+Illegal transitions return `409 Conflict`.
 
 **REST API.** Full CRUD plus workflow actions, documented automatically at `/docs` (Swagger UI) and `/redoc`. Bearer-token auth; role checks via FastAPI dependencies.
 
@@ -60,9 +60,9 @@ The database seeds itself with demo users and missions on first run. Delete `app
 ## Try the workflow
 
 1. Sign in as `planner1`, create a mission, and submit it.
-2. Sign out, sign in as `approver1`, and approve or reject it (rejections require a reason, which routes back to the planner).
+2. Sign out, sign in as `approver1`, and approve or reject it.
 3. Open the **Audit trail** tab to see every action recorded with actor, role, and diff.
-4. Visit `/docs` to exercise the API directly from Swagger.
+4. Visit `/docs` to exercise the API.
 
 ## API overview
 
@@ -89,7 +89,3 @@ app/
 ├── database.py    # SQLite schema, seed data, helpers
 └── static/        # Frontend (index.html, styles.css, app.js)
 ```
-
-## Production notes
-
-This is a portfolio demo. For a deployed system you would want bcrypt/argon2 password hashing with per-user salts, token expiry and refresh, HTTPS termination, PostgreSQL, rate limiting, and CSRF protections on any cookie-based session variant.

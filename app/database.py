@@ -1,17 +1,14 @@
-"""SQLite persistence layer for the Mission Planning Dashboard.
-
-Uses the stdlib sqlite3 module so the project runs with zero database
-infrastructure. All writes go through helpers here so the audit trail
-stays consistent.
-"""
+"""SQLite persistence layer for the Mission Planning Dashboard. """
 
 import hashlib
 import os
 import sqlite3
 from contextlib import contextmanager
 
+# This lets an environment variable override where the database file lives.
 DB_PATH = os.environ.get("MPD_DB_PATH", os.path.join(os.path.dirname(__file__), "mpd.db"))
 
+# This defines every table the app needs.
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -60,13 +57,17 @@ _SALT = "mpd-demo-salt"  # demo only; use per-user salts + bcrypt in production
 
 
 def hash_password(raw: str) -> str:
+    """This method hashes a plaintext password so it is never stored in the clear."""
     return hashlib.sha256((_SALT + raw).encode()).hexdigest()
 
 
 @contextmanager
 def get_db():
+    """This method opens a database connection that commits on success."""
     conn = sqlite3.connect(DB_PATH)
+    # This makes query results accessible by column name instead of index.
     conn.row_factory = sqlite3.Row
+    # This turns on foreign key enforcement, which SQLite leaves off by default.
     conn.execute("PRAGMA foreign_keys = ON")
     try:
         yield conn
@@ -75,6 +76,7 @@ def get_db():
         conn.close()
 
 
+# This defines the demo accounts created on first launch, one per role.
 SEED_USERS = [
     ("admin", "admin123", "Site Administrator", "admin"),
     ("planner1", "planner123", "MAJ Reyes (Plans)", "planner"),
@@ -82,6 +84,7 @@ SEED_USERS = [
     ("viewer1", "viewer123", "Watch Officer", "viewer"),
 ]
 
+# This defines sample missions so the board is not empty on first launch.
 SEED_MISSIONS = [
     ("SABER 21", "Route reconnaissance along MSR Falcon to confirm trafficability.",
      "AO NORTH", "PRIORITY", "2026-07-12T06:00", "2026-07-12T14:00",
@@ -96,14 +99,18 @@ SEED_MISSIONS = [
 
 
 def init_db() -> None:
+    """This method creates the tables and seeds demo data on the very first run."""
     with get_db() as db:
+        # This creates all tables if they do not already exist.
         db.executescript(SCHEMA)
         if db.execute("SELECT COUNT(*) c FROM users").fetchone()["c"] == 0:
+            # This inserts each demo user with a hashed password.
             for username, pw, display, role in SEED_USERS:
                 db.execute(
                     "INSERT INTO users (username, password_hash, display_name, role) VALUES (?, ?, ?, ?)",
                     (username, hash_password(pw), display, role),
                 )
+            # This inserts the sample missions in various workflow states.
             for m in SEED_MISSIONS:
                 db.execute(
                     """INSERT INTO missions
