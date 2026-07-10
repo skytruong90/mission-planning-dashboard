@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission Planning Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="class-banner" role="note">UNCLASSIFIED // TRAINING DEMO — NO REAL-WORLD DATA</div>
+
+<!-- ============ LOGIN ============ -->
+<section id="login-view" class="login-wrap hidden">
+  <div class="login-card">
+    <p class="eyebrow">J35 FUTURE OPERATIONS</p>
+    <h1>Mission Planning<br>Dashboard</h1>
+    <p class="login-sub">Sign in to view and manage the mission queue.</p>
+    <label for="login-user">Username</label>
+    <input id="login-user" autocomplete="username" placeholder="planner1">
+    <label for="login-pass">Password</label>
+    <input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••">
+    <button id="login-btn" class="btn primary">Sign in</button>
+    <p id="login-error" class="error" role="alert"></p>
+    <div class="demo-creds">
+      <p class="mono-label">Demo accounts</p>
+      <table>
+        <tr><td>planner1</td><td>planner123</td><td>creates &amp; submits</td></tr>
+        <tr><td>approver1</td><td>approver123</td><td>approves &amp; audits</td></tr>
+        <tr><td>admin</td><td>admin123</td><td>full access</td></tr>
+        <tr><td>viewer1</td><td>viewer123</td><td>read-only</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<section id="app-view" class="hidden">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">J35 FUTURE OPERATIONS</p>
+      <h1 class="app-title">Mission Planning Dashboard</h1>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="board">Mission board</button>
+      <button class="tab" data-tab="audit" id="audit-tab" hidden>Audit trail</button>
+    </nav>
+    <div class="user-chip">
+      <span id="user-name"></span>
+      <span id="user-role" class="role-pill"></span>
+      <button id="logout-btn" class="btn ghost small">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Mission board -->
+    <div id="board-view">
+      <div class="board-head">
+        <p id="board-count" class="mono-label"></p>
+        <button id="new-mission-btn" class="btn primary" hidden>+ New mission</button>
+      </div>
+      <div id="mission-list" class="mission-list"></div>
+    </div>
+
+    <!-- Audit trail -->
+    <div id="audit-view" class="hidden">
+      <p class="mono-label">Immutable record of every login, edit, and workflow action</p>
+      <div id="audit-list" class="audit-list"></div>
+    </div>
+  </main>
+</section>
+
+<!-- ============ MISSION EDITOR (modal) ============ -->
+<div id="editor-overlay" class="overlay hidden">
+  <div class="editor" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <h2 id="editor-title">New mission</h2>
+    <div class="grid2">
+      <div>
+        <label for="f-callsign">Callsign</label>
+        <input id="f-callsign" placeholder="SABER 21">
+      </div>
+      <div>
+        <label for="f-aor">Area of operations</label>
+        <input id="f-aor" placeholder="AO NORTH">
+      </div>
+    </div>
+    <label for="f-objective">Objective</label>
+    <textarea id="f-objective" rows="3" placeholder="Task, purpose, and end state (min 10 characters)"></textarea>
+    <div class="grid3">
+      <div>
+        <label for="f-priority">Priority</label>
+        <select id="f-priority">
+          <option>ROUTINE</option><option>PRIORITY</option><option>IMMEDIATE</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-start">Start</label>
+        <input id="f-start" type="datetime-local">
+      </div>
+      <div>
+        <label for="f-end">End</label>
+        <input id="f-end" type="datetime-local">
+      </div>
+    </div>
+    <label for="f-assets">Assigned assets</label>
+    <input id="f-assets" placeholder="2x RQ-7 Shadow, 1x route clearance team">
+    <p id="editor-error" class="error" role="alert"></p>
+    <div class="editor-actions">
+      <button id="editor-cancel" class="btn ghost">Cancel</button>
+      <button id="editor-save" class="btn primary">Save draft</button>
+    </div>
+  </div>
+</div>
+
+<div class="class-banner bottom" role="note">UNCLASSIFIED // TRAINING DEMO — NO REAL-WORLD DATA</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

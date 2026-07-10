@@ -1,0 +1,243 @@
+/* Mission Planning Dashboard — "staff planning document" direction.
+   Palette drawn from map paper and olive drab rather than a dark ops console. */
+
+:root {
+  --paper: #e9ece5;
+  --panel: #f7f8f4;
+  --ink: #1e241e;
+  --ink-soft: #55604f;
+  --line: #c7cdbf;
+  --olive: #46603b;
+  --olive-deep: #35492d;
+  --amber: #a8721f;
+  --red: #9c3a2e;
+  --blue: #33566e;
+  --font-display: "Saira Condensed", "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden { display: none !important; }
+
+/* ---- classification-style banner (signature element) ---- */
+.class-banner {
+  background: var(--olive-deep);
+  color: #e8edda;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-align: center;
+  padding: 5px 8px;
+}
+.class-banner.bottom { margin-top: auto; }
+
+/* ---- shared bits ---- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--olive);
+}
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+}
+.error { color: var(--red); font-size: 13px; min-height: 1.2em; margin-top: 8px; }
+
+label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 14px 0 4px;
+}
+input, textarea, select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+}
+input:focus, textarea:focus, select:focus, button:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 1px;
+}
+
+.btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--olive-deep);
+  border-radius: 3px;
+  padding: 9px 18px;
+  cursor: pointer;
+  background: var(--panel);
+  color: var(--olive-deep);
+}
+.btn.primary { background: var(--olive); border-color: var(--olive); color: #f2f5ea; }
+.btn.primary:hover { background: var(--olive-deep); }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--ink-soft); }
+.btn.ghost:hover { border-color: var(--ink-soft); color: var(--ink); }
+.btn.small { font-size: 12.5px; padding: 5px 12px; }
+.btn.danger { border-color: var(--red); color: var(--red); background: transparent; }
+.btn.danger:hover { background: var(--red); color: #fff; }
+
+/* ---- login ---- */
+.login-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+.login-card {
+  width: 100%; max-width: 420px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--olive);
+  padding: 32px;
+}
+.login-card h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 0.98;
+  text-transform: uppercase;
+  margin: 4px 0 8px;
+}
+.login-sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 8px; }
+.login-card .btn { width: 100%; margin-top: 20px; }
+.demo-creds { margin-top: 24px; border-top: 1px dashed var(--line); padding-top: 14px; }
+.demo-creds table { width: 100%; font-family: var(--font-mono); font-size: 12px; margin-top: 6px; border-collapse: collapse; }
+.demo-creds td { padding: 3px 6px 3px 0; color: var(--ink-soft); }
+.demo-creds td:first-child { color: var(--ink); }
+
+/* ---- top bar ---- */
+.topbar {
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  padding: 18px 28px 14px;
+  border-bottom: 2px solid var(--olive);
+  background: var(--panel);
+}
+.app-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.tabs { display: flex; gap: 4px; margin-left: auto; }
+.tab {
+  font-family: var(--font-display); font-weight: 600; font-size: 15px;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  background: none; border: none; border-bottom: 3px solid transparent;
+  padding: 8px 12px; cursor: pointer; color: var(--ink-soft);
+}
+.tab.active { color: var(--ink); border-bottom-color: var(--olive); }
+.user-chip { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+.role-pill {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; background: var(--olive); color: #f2f5ea;
+  padding: 2px 8px; border-radius: 2px;
+}
+
+main { padding: 24px 28px 48px; max-width: 1080px; width: 100%; margin: 0 auto; }
+.board-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+
+/* ---- mission cards ---- */
+.mission-list { display: flex; flex-direction: column; gap: 12px; }
+.mission-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--olive);
+  padding: 16px 18px;
+}
+.mission-card.p-IMMEDIATE { border-left-color: var(--red); }
+.mission-card.p-PRIORITY  { border-left-color: var(--amber); }
+.mission-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.callsign {
+  font-family: var(--font-display); font-weight: 700; font-size: 22px;
+  text-transform: uppercase; letter-spacing: 0.03em;
+}
+.meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); }
+
+/* status "stamp" */
+.stamp {
+  font-family: var(--font-display); font-weight: 700; font-size: 13px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  border: 2px solid; border-radius: 2px;
+  padding: 1px 8px; margin-left: auto;
+  transform: rotate(-2deg);
+}
+.stamp.DRAFT     { color: var(--ink-soft); border-color: var(--ink-soft); }
+.stamp.SUBMITTED { color: var(--amber); border-color: var(--amber); }
+.stamp.APPROVED  { color: var(--olive); border-color: var(--olive); }
+.stamp.REJECTED  { color: var(--red); border-color: var(--red); }
+.stamp.EXECUTED  { color: var(--blue); border-color: var(--blue); }
+
+.objective { margin: 8px 0 4px; max-width: 72ch; }
+.assets { font-size: 13px; color: var(--ink-soft); }
+.reject-note {
+  font-size: 13px; color: var(--red);
+  border-left: 3px solid var(--red);
+  padding-left: 10px; margin-top: 8px;
+}
+.card-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+/* ---- audit ---- */
+.audit-list { margin-top: 14px; border-top: 1px solid var(--line); }
+.audit-row {
+  display: grid;
+  grid-template-columns: 160px 130px 110px 1fr;
+  gap: 12px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+.audit-row .a-action { font-weight: 500; color: var(--olive-deep); }
+.audit-row .a-detail { color: var(--ink-soft); word-break: break-word; }
+
+/* ---- editor modal ---- */
+.overlay {
+  position: fixed; inset: 0; background: rgba(30, 36, 30, 0.45);
+  display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 20;
+}
+.editor {
+  background: var(--panel); border-top: 4px solid var(--olive);
+  width: 100%; max-width: 640px; padding: 28px; max-height: 92vh; overflow-y: auto;
+}
+.editor h2 {
+  font-family: var(--font-display); font-weight: 700; font-size: 28px;
+  text-transform: uppercase;
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.editor-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+
+@media (max-width: 720px) {
+  .grid2, .grid3 { grid-template-columns: 1fr; }
+  .audit-row { grid-template-columns: 1fr; gap: 2px; }
+  .topbar { padding: 14px 16px; }
+  main { padding: 18px 16px 40px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mission-card { transition: border-color 120ms ease; }
+}
